@@ -65,7 +65,7 @@ func FeedBufferSize(size int) FeedOption {
 // FeedCursor specifies the point in time where the feed starts. Files processed
 // by VirusTotal after that time will be retrieved. The cursor is a string with
 // the format YYYYMMDDhhmm, indicating the date and time with minute precision.
-// If a empty string is passed as cursor the current time will be used.
+// If an empty string is passed as cursor the current time will be used.
 func FeedCursor(cursor string) FeedOption {
 	return func(f *Feed) error {
 		var err error
@@ -88,7 +88,7 @@ func FeedCursor(cursor string) FeedOption {
 }
 
 // NewFeed creates a Feed that receives objects from the specified type. Objects
-// are send on channel C. The feed can be stopped at any moment by calling Stop.
+// are sent on channel C. The feed can be stopped at any moment by calling Stop.
 // This example illustrates how a Feed is typically used:
 //
 //  feed, err := vt.Client(<api key>).NewFeed(vt.FileFeed)
@@ -240,7 +240,7 @@ loop:
 			missingPackages = 0
 		case errNoAvailableYet:
 			// Feed package is not available yet, let's wait for 1 minute and
-			// try again. If Close() is called during the waiting period it
+			// try again. If Stop() is called during the waiting period it
 			// exits early and breaks the loop.
 			if f.wait(waitDuration) == stop {
 				break loop

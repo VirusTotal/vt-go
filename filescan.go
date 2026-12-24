@@ -154,8 +154,8 @@ func (s *FileScanner) scanWithParameters(
 
 // Deprecated: Use ScanWithParameters instead.
 //
-// This function is kept for backward compatibility, but for cohereence with
-// the rest of the library is has been renamed to ScanWithParameters.
+// This function is kept for backward compatibility, but for coherence with
+// the rest of the library it has been renamed to ScanWithParameters.
 func (s *FileScanner) ScanParameters(
 	r io.Reader, filename string, progress chan<- float32, parameters map[string]string) (*Object, error) {
 	return s.scanWithParameters(r, filename, progress, parameters)
@@ -194,7 +194,7 @@ func (s *FileScanner) Scan(r io.Reader, filename string, progress chan<- float32
 }
 
 // ScanFile sends a file to VirusTotal for scanning. This function is similar to
-// Scan but it receive an *os.File instead of a io.Reader and a file name.
+// Scan but it receives an *os.File instead of an io.Reader and a file name.
 func (s *FileScanner) ScanFile(f *os.File, progress chan<- float32) (*Object, error) {
 	return s.Scan(f, f.Name(), progress)
 }

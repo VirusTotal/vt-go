@@ -41,7 +41,7 @@ func (s *MonitorUploader) upload(r io.Reader, params map[string]string, progress
 	// Create multipart writer for the file
 	w := multipart.NewWriter(&b)
 
-	// Assign a filename, in monitor is not used but AppEng requieres the form to have it
+	// Assign a filename, in monitor it is not used but AppEng requires the form to have it
 	f, err := w.CreateFormFile("file", "monitor_upload")
 	if err != nil {
 		return nil, err
