@@ -31,7 +31,7 @@ const (
 const (
 	// Maximum size of payloads posted to VirusTotal's API endpoints.
 	maxPayloadSize = 30 * 1024 * 1024 // 30 MB
-	// Maximum file size that can scanned by VirusTotal.
+	// Maximum file size that can be scanned by VirusTotal.
 	maxFileSize = 650 * 1024 * 1024 // 650 MB
 )
 

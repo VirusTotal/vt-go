@@ -115,7 +115,7 @@ func IteratorDescriptorsOnly(b bool) IteratorOption {
 	}
 }
 
-// Iterator represents a iterator over a collection of VirusTotal objects.
+// Iterator represents an iterator over a collection of VirusTotal objects.
 type Iterator struct {
 	client          *Client
 	ch              chan interface{}
@@ -261,8 +261,8 @@ func (it *Iterator) getMoreObjects() (objs []*Object, err error) {
 	if resp, err = it.client.GetData(nextURL, &data); err != nil {
 		return nil, err
 	}
-	// Try to unmarshall the data into an object, if it succeeds is because the
-	// user passed and endpoint that returns a single object to the iterator.
+	// Try to unmarshal the data into an object, if it succeeds it is because the
+	// user passed an endpoint that returns a single object to the iterator.
 	// This case is handled as a collection that returns a single object.
 	obj := &Object{}
 	if err = json.Unmarshal(data, obj); err == nil {
